@@ -1,0 +1,6 @@
+@ChallengeBG_HostAddress = http://localhost:5198
+
+GET {{ChallengeBG_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
