@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ChallengeBG.Modules.Inventario.Bodegas.Domain.Repository;
 using BodegaEntity = ChallengeBG.Modules.Inventario.Bodegas.Domain.Entity.Bodega;
@@ -7,6 +8,7 @@ namespace ChallengeBG.Modules.Inventario.Bodegas.Api;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public class BodegasController : ControllerBase
 {
     private readonly IBodegaRepository _repository;
@@ -23,7 +25,9 @@ public class BodegasController : ControllerBase
         var response = bodegas.Select(c => new BodegaResponseDto
         {
             Id = c.Id,
+            Uuid = c.Uuid,
             Name = c.Name,
+            Direction = c.Direction,
             State = c.State.HasValue ? (c.State.Value ? "Activo" : "Inactivo") : null,
             Code = c.Code
         });
@@ -34,16 +38,17 @@ public class BodegasController : ControllerBase
     [HttpGet("{id}")]
     public async Task<IActionResult> GetById(int id)
     {
-        var categoria = await _repository.GetByIdAsync(id);
-        if (categoria == null)
+        var bodega = await _repository.GetByIdAsync(id);
+        if (bodega == null)
             return NotFound();
 
         return Ok(new BodegaResponseDto
         {
-            Id = categoria.Id,
-            Name = categoria.Name,
-            State = categoria.State.HasValue ? (categoria.State.Value ? "Activo" : "Inactivo") : null,
-            Code = categoria.Code
+            Id = bodega.Id,
+            Name = bodega.Name,
+            Direction = bodega.Direction,
+            State = bodega.State.HasValue ? (bodega.State.Value ? "Activo" : "Inactivo") : null,
+            Code = bodega.Code
         });
     }
 
@@ -59,8 +64,8 @@ public class BodegasController : ControllerBase
         var bodega = new BodegaEntity
         {
             Name = dto.Name,
-            State = dto.State ?? true,
             Direction = dto.Direction,
+            State = dto.State ?? true,
             Code = dto.Code
         };
 
@@ -71,15 +76,16 @@ public class BodegasController : ControllerBase
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(int id, [FromBody] UpdateBodegaRequestDto dto)
     {
-        var existingCategoria = await _repository.GetByIdAsync(id);
-        if (existingCategoria == null)
+        var existingBodega = await _repository.GetByIdAsync(id);
+        if (existingBodega == null)
             return NotFound();
 
-        existingCategoria.Name = dto.Name;
+        existingBodega.Name = dto.Name;
+        existingBodega.Direction = dto.Direction;
         if (dto.State.HasValue)
-            existingCategoria.State = dto.State.Value;
+            existingBodega.State = dto.State.Value;
 
-        await _repository.UpdateAsync(existingCategoria);
+        await _repository.UpdateAsync(existingBodega);
         return NoContent();
     }
 }

@@ -24,7 +24,10 @@ public class LoteProductoConfiguration : IEntityTypeConfiguration<LoteProducto>
             .IsRequired()
             .HasMaxLength(100);
 
-            
+        builder.Property(b => b.Precio)
+            .IsRequired()
+            .HasPrecision(18, 2);
+
         builder.Property(b => b.Code)
             .IsRequired()
             .HasMaxLength(50);

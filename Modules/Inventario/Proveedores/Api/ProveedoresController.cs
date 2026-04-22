@@ -35,17 +35,17 @@ public class ProveedoresController : ControllerBase
     [HttpGet("{id}")]
     public async Task<IActionResult> GetById(int id)
     {
-        var categoria = await _repository.GetByIdAsync(id);
-        if (categoria == null)
+        var proveedor = await _repository.GetByIdAsync(id);
+        if (proveedor == null)
             return NotFound();
 
         return Ok(new ProveedorResponseDto
         {
-            Id = categoria.Id,
-            Name = categoria.Name,
-            State = categoria.State.HasValue ? (categoria.State.Value ? "Activo" : "Inactivo") : null,
-            Descripcion = categoria.Descripcion,
-            Code = categoria.Code
+            Id = proveedor.Id,
+            Name = proveedor.Name,
+            State = proveedor.State.HasValue ? (proveedor.State.Value ? "Activo" : "Inactivo") : null,
+            Descripcion = proveedor.Descripcion,
+            Code = proveedor.Code
         });
     }
 
@@ -73,15 +73,16 @@ public class ProveedoresController : ControllerBase
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(int id, [FromBody] UpdateProveedorRequestDto dto)
     {
-        var existingCategoria = await _repository.GetByIdAsync(id);
-        if (existingCategoria == null)
+        var proveedor = await _repository.GetByIdAsync(id);
+        if (proveedor == null)
             return NotFound();
 
-        existingCategoria.Name = dto.Name;
+        proveedor.Name = dto.Name;
+        proveedor.Descripcion = dto.Descripcion;
         if (dto.State.HasValue)
-            existingCategoria.State = dto.State.Value;
+            proveedor.State = dto.State.Value;
 
-        await _repository.UpdateAsync(existingCategoria);
+        await _repository.UpdateAsync(proveedor);
         return NoContent();
     }
 }

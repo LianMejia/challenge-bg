@@ -161,3 +161,5 @@
 /workspaces/challenge-bg/ChallengeBG/obj/Debug/net10.0/ChallengeBG.pdb
 /workspaces/challenge-bg/ChallengeBG/obj/Debug/net10.0/ChallengeBG.genruntimeconfig.cache
 /workspaces/challenge-bg/ChallengeBG/obj/Debug/net10.0/ref/ChallengeBG.dll
+/workspaces/challenge-bg/ChallengeBG/obj/Debug/net10.0/ChallengeBG.sourcelink.json
+/workspaces/challenge-bg/ChallengeBG/bin/Debug/net10.0/Microsoft.AspNetCore.Authentication.JwtBearer.dll

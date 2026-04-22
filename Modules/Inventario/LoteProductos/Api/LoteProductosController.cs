@@ -25,6 +25,7 @@ public class LoteProductosController : ControllerBase
             Id = c.Id,
             Name = c.Name,
             Descripcion = c.Descripcion,
+            Precio = c.Precio,
             State = c.State.HasValue ? (c.State.Value ? "Activo" : "Inactivo") : null,
             Code = c.Code,
             ProductoId = c.ProductoId,
@@ -45,6 +46,8 @@ public class LoteProductosController : ControllerBase
         {
             Id = producto.Id,
             Name = producto.Name,
+            Descripcion = producto.Descripcion,
+            Precio = producto.Precio,
             State = producto.State.HasValue ? (producto.State.Value ? "Activo" : "Inactivo") : null,
             Code = producto.Code,
             ProductoId = producto.ProductoId,

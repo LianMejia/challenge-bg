@@ -15,6 +15,9 @@ public class CreateLoteProductoValidator : AbstractValidator<CreateLoteProductoD
             .NotEmpty().WithMessage("La descripcion es requerida")
             .MinimumLength(3).WithMessage("Minimo 3 caracteres");
 
+        RuleFor(x => x.Precio)
+            .NotEmpty().WithMessage("El precio es requerido");
+
         RuleFor(x => x.Code)
             .NotEmpty().WithMessage("El codigo es requerido");
 
